@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- mystxcode vector mark: frosted glass squircle tile with geometric M + code chevron accents -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Frosted glass inner tile -->
+    <path android:pathData="M34,26H74A8,8 0,0 1,82 34V74A8,8 0,0 1,74 82H34A8,8 0,0 1,26 74V34A8,8 0,0 1,34 26Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="26"
+                android:startY="26"
+                android:endX="82"
+                android:endY="82"
+                android:startColor="#26FFFFFF"
+                android:endColor="#0AFFFFFF" />
+        </aapt:attr>
+    </path>
+
+    <!-- Specular hairline glass border -->
+    <path
+        android:pathData="M34,26.6H74A7.4,7.4 0,0 1,81.4 34V74A7.4,7.4 0,0 1,74 81.4H34A7.4,7.4 0,0 1,26.6 74V34A7.4,7.4 0,0 1,34 26.6Z"
+        android:strokeWidth="1.1">
+        <aapt:attr name="android:strokeColor">
+            <gradient
+                android:type="linear"
+                android:startX="26"
+                android:startY="26"
+                android:endX="82"
+                android:endY="82"
+                android:startColor="#88E0F2FE"
+                android:endColor="#22A78BFA" />
+        </aapt:attr>
+    </path>
+
+    <!-- Geometric 'M' monogram with crisp cyan-to-violet gradient -->
+    <path
+        android:pathData="M36,68V40L54,56L72,40V68"
+        android:strokeWidth="6.2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round">
+        <aapt:attr name="android:strokeColor">
+            <gradient
+                android:type="linear"
+                android:startX="34"
+                android:startY="38"
+                android:endX="74"
+                android:endY="70"
+                android:startColor="#FF38BDF8"
+                android:endColor="#FFA78BFA" />
+        </aapt:attr>
+    </path>
+
+    <!-- Luminous inner highlight on the M peak -->
+    <path
+        android:pathData="M43,46.2L54,56L65,46.2"
+        android:strokeWidth="2.0"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeColor="#CCFFFFFF" />
+
+    <!-- Subtle code cursor dot below center -->
+    <path
+        android:pathData="M50.5,67.5H57.5"
+        android:strokeWidth="3.2"
+        android:strokeLineCap="round"
+        android:strokeColor="#FF38BDF8" />
+</vector>

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- "MYSTXCODE" geometric vector wordmark for splash screen -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="200dp"
+    android:height="80dp"
+    android:viewportWidth="200"
+    android:viewportHeight="80">
+    <!-- M -->
+    <path android:pathData="M34,46V34L40,41L46,34V46"
+        android:strokeColor="#FFA3B3CC" android:strokeWidth="1.9" android:strokeLineCap="round" android:strokeLineJoin="round" />
+    <!-- Y -->
+    <path android:pathData="M52,34L57,40.5L62,34M57,40.5V46"
+        android:strokeColor="#FFA3B3CC" android:strokeWidth="1.9" android:strokeLineCap="round" android:strokeLineJoin="round" />
+    <!-- S -->
+    <path android:pathData="M75,36C74,34.4 72,34 70.5,34C68.5,34 67.2,35.2 67.2,36.8C67.2,38.4 68.5,39.2 71.2,39.8C73.9,40.4 75.3,41.3 75.3,43.1C75.3,44.9 73.6,46 71.2,46C69.2,46 67.6,45.3 66.8,44"
+        android:strokeColor="#FFA3B3CC" android:strokeWidth="1.9" android:strokeLineCap="round" />
+    <!-- T -->
+    <path android:pathData="M81,34H91M86,34V46"
+        android:strokeColor="#FFA3B3CC" android:strokeWidth="1.9" android:strokeLineCap="round" />
+    <!-- X (cyan accent) -->
+    <path android:pathData="M96,34L105,46M105,34L96,46"
+        android:strokeColor="#FF38BDF8" android:strokeWidth="2.0" android:strokeLineCap="round" />
+    <!-- C -->
+    <path android:pathData="M120,36.2C119,34.7 117.3,34 115.5,34C112.2,34 110.5,36.5 110.5,40C110.5,43.5 112.2,46 115.5,46C117.4,46 119,45.2 120,43.8"
+        android:strokeColor="#FFA3B3CC" android:strokeWidth="1.9" android:strokeLineCap="round" />
+    <!-- O -->
+    <path android:pathData="M131,34A5.5,6 0,1 0,131 46A5.5,6 0,1 0,131 34Z"
+        android:strokeColor="#FFA3B3CC" android:strokeWidth="1.9" />
+    <!-- D -->
+    <path android:pathData="M142,34V46H146C149.3,46 151.2,43.6 151.2,40C151.2,36.4 149.3,34 146,34H142Z"
+        android:strokeColor="#FFA3B3CC" android:strokeWidth="1.9" android:strokeLineJoin="round" />
+    <!-- E -->
+    <path android:pathData="M165,34H157V46H165M157,40H163.8"
+        android:strokeColor="#FFA3B3CC" android:strokeWidth="1.9" android:strokeLineCap="round" android:strokeLineJoin="round" />
+</vector>
