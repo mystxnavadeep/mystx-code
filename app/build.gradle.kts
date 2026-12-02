@@ -200,16 +200,16 @@ android {
     // release (ai.antigem) 1236/1237/8767, debug (ai.antidev, see androidComponents below) 1238/1239/8768
     buildTypes {
         debug {
-            buildConfigField("int", "BRIDGE_PORT", "1238")
-            buildConfigField("int", "HUB_PORT", "1239")
-            buildConfigField("int", "BROWSER_MCP_PORT", "8768")
+            buildConfigField("int", "BRIDGE_PORT", "1248")
+            buildConfigField("int", "HUB_PORT", "1249")
+            buildConfigField("int", "BROWSER_MCP_PORT", "8778")
             // the Linux bridge for the Ubuntu chroot is packed (see hasChroot)
             buildConfigField("boolean", "HAS_CHROOT", "${hasChroot("debug")}")
         }
         release {
-            buildConfigField("int", "BRIDGE_PORT", "1236")
-            buildConfigField("int", "HUB_PORT", "1237")
-            buildConfigField("int", "BROWSER_MCP_PORT", "8767")
+            buildConfigField("int", "BRIDGE_PORT", "1246")
+            buildConfigField("int", "HUB_PORT", "1247")
+            buildConfigField("int", "BROWSER_MCP_PORT", "8777")
             buildConfigField("boolean", "HAS_CHROOT", "${hasChroot("release")}")
             isMinifyEnabled = true
             isShrinkResources = true
@@ -263,6 +263,11 @@ android {
         // jcodings (pulled in by the editor's TextMate highlighting through joni) ships character-set converters
         // (Big5, EUC-JP, GBK…, 1.1 MB) that regex matching never uses; its Unicode tables (tables/CR_*) stay
         excludes += "tables/Transcoder_*"
+      }
+      jniLibs {
+        // On-device models: LiteRT-LM's native library (22 MB) is not in the APK. The bridge downloads it from Google's
+        // Maven when the user turns the feature on, and LocalLlmEngine loads it with System.load (pkg/localllm)
+        excludes += "**/liblitertlm_jni.so"
       }
     }
 
@@ -327,6 +332,11 @@ dependencies {
 
   // Pure Java/Kotlin SSH Client (Persistent Termux SSH connection pool)
   implementation("com.github.mwiede:jsch:0.2.20")
+
+  // On-device models (Google AI Edge LiteRT-LM, the engine of AI Edge Gallery): only its Kotlin API is packaged, the
+  // native library is downloaded at runtime (see packaging.jniLibs). Same version as RuntimeVersion in the bridge's
+  // pkg/localllm: change both together.
+  implementation("com.google.ai.edge.litertlm:litertlm-android:0.18.1")
   implementation("org.bouncycastle:bcprov-jdk18on:1.78.1")
 
   // HTML Parser & Web Content Scraper (Free Web Search & Webpage Reader)

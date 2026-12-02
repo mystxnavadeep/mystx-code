@@ -89,17 +89,18 @@
   ],
   "is_critical": false,
   "beta": {
-    "version_code": 148,
-    "version_name": "2.0.5-beta.11",
+    "version_code": 152,
+    "version_name": "2.0.6-beta.3",
     "changelog": [
-      "Home-screen scripts, like Termux:Widget: run your ~/.shortcuts scripts from the Scripts widget, a home-screen icon or \"AntiGem script\" in your launcher's widget list (Settings → Home screen). Scripts can stay in ~/scripts through a link, get their own icons from ~/.shortcuts/icons, and work in the Ubuntu chroot too",
-      "Scripts can also go in the AntiGem icon's long-press menu, and on Android 11+ be Device controls buttons that show when a background script is done",
-      "Terminal: change the extra keys above the keyboard (more rows, any keys, a ☰ key for the sessions menu, swipe-up keys, macros) and the CTRL shortcuts for sessions in Settings → Terminal → Extra keys and shortcuts. Your Termux settings can be imported",
-      "Beta updates now turn off by themselves once the next stable version is installed; turn them on again in Settings → Updates",
-      "Fixed the home-screen widgets all turning into the Chats widget after a while",
-      "The Scripts widget shows long script names in full when it's narrow",
-      "Antigravity cloud agents: fixed attachments (files up to 20 MB) and the chat list",
-      "Fixed a crash on long press in Private Space, and a crash when dragging something onto a page in the browser"
+      "Added On-device models: chat offline with a model that runs on this phone's GPU (Termux mode). Download the runtime and a model in Settings → On-device. Models that can see images can read attached pictures",
+      "Added Two-finger tap: tap anywhere with two fingers to open or close the page overview. Turn it on or off in Settings → Appearance → Floating App Switcher",
+      "Added a Close all button to the terminal's sessions drawer",
+      "@ file mentions in the chat now insert the path relative to the project instead of the full path, only start at the beginning of the text or after a space (no more popups on email addresses), work anywhere in the text and keep the text after the cursor",
+      "The floating switcher can no longer be dragged behind the status bar, where it couldn't be grabbed again",
+      "The Uninstall Protection description now explains that some phone makers' launchers can still uninstall the app",
+      "Fixed switching between Antigravity cloud accounts",
+      "Fixed a rare Antigravity \"missing CSRF\" error",
+      "Fixed crashes when selecting text (smart text selection is turned off for now)"
     ]
   }
 }

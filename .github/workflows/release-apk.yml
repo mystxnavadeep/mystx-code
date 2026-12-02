@@ -107,11 +107,24 @@ jobs:
           rm -f "$ORIG"
 
       - name: Read version metadata
+        id: version
         run: |
           set -euo pipefail
           VERSION_NAME="$(python3 scripts/release_version.py name)"
+          CHANNEL="$(python3 scripts/release_version.py channel)"
+          CHANGELOG="$(python3 scripts/release_version.py changelog)"
+          if [ "$CHANNEL" = "beta" ]; then
+            echo "prerelease=true" >> "$GITHUB_OUTPUT"
+            echo "make_latest=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "prerelease=false" >> "$GITHUB_OUTPUT"
+            echo "make_latest=true" >> "$GITHUB_OUTPUT"
+          fi
           echo "VERSION_NAME=$VERSION_NAME" >> "$GITHUB_ENV"
-          echo "Building mystxcode v$VERSION_NAME"
+          echo "changelog<<EOF" >> "$GITHUB_OUTPUT"
+          echo "$CHANGELOG" >> "$GITHUB_OUTPUT"
+          echo "EOF" >> "$GITHUB_OUTPUT"
+          echo "Building mystxcode v$VERSION_NAME ($CHANNEL)"
 
       - name: Build signed release APK
         run: |
@@ -143,6 +156,9 @@ jobs:
           tag_name: v${{ env.VERSION_NAME }}
           target_commitish: ${{ github.sha }}
           name: mystxcode v${{ env.VERSION_NAME }}
+          body: ${{ steps.version.outputs.changelog }}
+          prerelease: ${{ steps.version.outputs.prerelease }}
+          make_latest: ${{ steps.version.outputs.make_latest }}
           generate_release_notes: true
           files: ${{ steps.apk.outputs.apk }}
         env:
